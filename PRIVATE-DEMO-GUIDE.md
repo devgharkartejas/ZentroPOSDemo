@@ -5,22 +5,33 @@ This folder (`dineone-demo`) is **completely separate** from `dineone-website`. 
 ## 1. Deploy to Cloudflare Pages
 - **Build command:** `npm run build`
 - **Build output directory:** `dist`
-- **Root directory:** `dineone-demo` (if deploying from a monorepo) or the root of this folder.
 
-## 2. Configure Trial Access (Cloudflare Pages → Settings → Environment Variables)
-Add these variables for **Production** (and Preview if used):
+## 2. Configure Client Login & Trial Access (Cloudflare Pages → Settings → Variables and Secrets)
 
+### Option A: Single Client (Quickest)
 | Variable | Example Value | Purpose |
 | --- | --- | --- |
-| `CLIENT_KEY` | `spice-9482-trial` (secret) | Password for Basic Auth (`username: client`) |
-| `TRIAL_END` | `2026-12-11T18:30:00.000Z` | UTC ISO timestamp when trial automatically locks |
-| `CLIENT_NAME` | `Spice Garden Kitchen` | Displayed in the demo header & trial banner |
-| `TRIAL_PLAN` | `7-Day Full Trial` | Optional label shown in trial status |
-| `TRIAL_PAUSED` | `false` | Set to `true` to immediately pause access without deleting `TRIAL_END` |
+| `CLIENT_USER` | `spicegarden` (defaults to `client`) | Exact Client ID / Username |
+| `CLIENT_KEY` | `spice-9482-trial` (secret) | Client's Trial Password |
+| `TRIAL_END` | `2026-12-11T18:30:00.000Z` | UTC ISO timestamp when trial locks |
+| `CLIENT_NAME` | `Spice Garden Kitchen` | Shown in demo header & portal |
+| `TRIAL_PLAN` | `7-Day Guided Trial` | Optional plan label |
+| `TRIAL_PAUSED` | `false` | Set to `true` to pause access anytime |
 
-> Tip: Use the built-in **Trial Control Panel** inside the demo (`/trial-control`, Master PIN `9999`) to generate exact UTC `TRIAL_END` timestamps, passwords, and ready-to-send WhatsApp messages!
+### Option B: Multiple Clients on One Demo (`CLIENTS_JSON`)
+Set a `CLIENTS_JSON` secret in Cloudflare Pages with a JSON array of client accounts:
+```json
+[
+  {
+    "username": "spicegarden",
+    "password": "spice-9482-trial",
+    "clientName": "Spice Garden Kitchen",
+    "plan": "7-Day Trial",
+    "trialEnd": "2026-12-11T18:30:00.000Z",
+    "paused": false
+  }
+]
+```
 
-## 3. How Auto-Lock Works
-1. `functions/_middleware.js` validates `TRIAL_PAUSED`, `TRIAL_END`, and `CLIENT_KEY` on every request.
-2. The browser app polls `/access-status` every 30 seconds and whenever the user switches back to the tab.
-3. The moment `TRIAL_END` passes or `TRIAL_PAUSED` is set to `true`, the active demo session locks immediately.
+### Owner / Master Login
+You can also set `ADMIN_USER` (default `dineone`) and `ADMIN_KEY` (default `DineOne@9999`) so you can always sign in to manage or demonstrate the platform.

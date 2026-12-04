@@ -72,7 +72,7 @@ function RoleShell({ title, subtitle, onLogout, rightExtra, children }) {
   );
 }
 
-export default function App({ trialInfo }) {
+export default function App({ trialInfo, onClientLogout }) {
   const path = useSpaPath();
   const {
     state,
@@ -594,6 +594,7 @@ export default function App({ trialInfo }) {
         bills={bills}
         trialInfo={trialInfo}
         demoControls={demoControls}
+        onClientLogout={onClientLogout}
         onResetDemo={() => {
           resetDemoData();
           showToast('Demo data reset to fresh state!');

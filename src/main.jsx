@@ -2,70 +2,47 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import App from './App';
+import { ClientLoginGate } from './components/ClientLoginGate';
 
-const root = createRoot(document.getElementById('root'));
-let expiryTimer;
-let blocked = false;
+class ErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false, message: '' };
+  }
 
-function lock(reason) {
-  blocked = true;
-  clearTimeout(expiryTimer);
-  root.render(
-    <main className="min-h-screen bg-[#f7f8f4] flex items-center justify-center p-6">
-      <div className="gc-card max-w-md w-full p-8 text-center space-y-3">
-        <h1 className="text-2xl font-bold text-[#183e31]">Private Demo Unavailable</h1>
-        <p className="text-sm text-[#526057]">
-          {reason || 'Your DineOne trial period has ended or is paused. Contact DineOne to renew access, then reload.'}
-        </p>
-      </div>
-    </main>
-  );
-}
+  static getDerivedStateFromError(error) {
+    return { hasError: true, message: error?.message || 'Unexpected application error' };
+  }
 
-async function checkAccess() {
-  try {
-    const response = await fetch('/access-status', { cache: 'no-store' });
-    const contentType = response.headers.get('content-type') || '';
-
-    // Allow local Vite dev server preview when Cloudflare Pages Functions are not running locally
-    if (
-      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
-      !contentType.includes('application/json')
-    ) {
-      root.render(
-        <App
-          trialInfo={{
-            expires: Date.now() + 7 * 86400000,
-            clientName: 'Local Trial Preview',
-            plan: '7-Day Trial',
-            isLocalPreview: true,
-          }}
-        />
+  render() {
+    if (this.state.hasError) {
+      return (
+        <main className="min-h-screen bg-[#f7f8f4] flex items-center justify-center p-6">
+          <div className="gc-card max-w-md w-full p-6 text-center space-y-3">
+            <h1 className="text-xl font-bold text-[#183e31]">Something went wrong</h1>
+            <p className="text-xs text-[#66726b]">{this.state.message}</p>
+            <button
+              onClick={() => window.location.reload()}
+              className="px-4 py-2 rounded-xl gc-btn-green text-xs font-bold cursor-pointer"
+            >
+              Reload Page
+            </button>
+          </div>
+        </main>
       );
-      return;
     }
-
-    if (!response.ok || !contentType.includes('application/json')) {
-      return lock();
-    }
-
-    const data = await response.json();
-    const remaining = data.expires - Date.now();
-    if (data.paused || !Number.isFinite(remaining) || remaining <= 0 || blocked) {
-      return lock();
-    }
-
-    clearTimeout(expiryTimer);
-    expiryTimer = setTimeout(
-      remaining > 2147483647 ? checkAccess : () => lock('Your DineOne trial period has expired.'),
-      Math.min(remaining, 2147483647)
-    );
-    root.render(<App trialInfo={data} />);
-  } catch {
-    lock();
+    return this.props.children;
   }
 }
 
-checkAccess();
-setInterval(checkAccess, 30000);
-window.addEventListener('focus', checkAccess);
+createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <ErrorBoundary>
+      <ClientLoginGate>
+        {({ trialInfo, onClientLogout }) => (
+          <App trialInfo={trialInfo} onClientLogout={onClientLogout} />
+        )}
+      </ClientLoginGate>
+    </ErrorBoundary>
+  </React.StrictMode>
+);
