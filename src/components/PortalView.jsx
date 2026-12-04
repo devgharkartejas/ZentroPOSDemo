@@ -174,6 +174,30 @@ export default function PortalView({
           </div>
         </div>
 
+        {/* Quick 60-Second Guided Walkthrough */}
+        <div className="gc-card p-4 sm:p-5 bg-white border border-[#dce2da] space-y-3">
+          <p className="text-xs font-extrabold uppercase tracking-wider text-[#175540]">
+            How to Test DineOne in 60 Seconds (Follow Step 1 → 4)
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+            {[
+              { step: '1. Captain (PIN: 2222)', text: 'Punch a table order from floor', route: '/waiter' },
+              { step: '2. Counter (PIN: 1234)', text: 'Accept order, split/merge & pay', route: '/manager' },
+              { step: '3. Kitchen (PIN: 1111)', text: 'Set prep timer & mark Ready', route: '/kitchen' },
+              { step: '4. Admin (PIN: 9999)', text: 'Check reports, logs & bill setup', route: '/admin' },
+            ].map((item) => (
+              <button
+                key={item.step}
+                onClick={() => navigate(item.route)}
+                className="p-3 rounded-xl bg-[#f7f8f4] border border-[#dce2da] hover:border-[#175540] text-left transition cursor-pointer"
+              >
+                <p className="font-bold text-[#183e31]">{item.step}</p>
+                <p className="text-[11px] text-[#66726b] mt-0.5">{item.text}</p>
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Responsive 4 Role Cards (1 col mobile, 2 col tablet/laptop, 4 col xl) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
           {roles.map((r, idx) => {

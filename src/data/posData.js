@@ -218,7 +218,7 @@ export const INITIAL_BILLS = [
   {
     id: 12,
     table: 'Table 4',
-    nickname: 'Rahul',
+    nickname: 'Seat A',
     type: 'Dine-In',
     source: 'Captain',
     status: 'Preparing',
@@ -235,7 +235,7 @@ export const INITIAL_BILLS = [
   {
     id: 13,
     table: 'Table 4',
-    nickname: 'Amit',
+    nickname: 'Seat B',
     type: 'Dine-In',
     source: 'Captain',
     status: 'Ready',
@@ -252,7 +252,7 @@ export const INITIAL_BILLS = [
   {
     id: 10,
     table: 'Table 1',
-    nickname: 'Priya',
+    nickname: 'Dine-In',
     type: 'Dine-In',
     source: 'Captain',
     status: 'Served',
@@ -269,7 +269,7 @@ export const INITIAL_BILLS = [
   {
     id: 14,
     table: 'Table 2',
-    nickname: 'Suresh',
+    nickname: 'Dine-In',
     type: 'Dine-In',
     source: 'Captain',
     status: 'Placed',
@@ -286,7 +286,7 @@ export const INITIAL_BILLS = [
   {
     id: 8,
     table: 'Table 3',
-    nickname: 'Patil Family',
+    nickname: 'Group Bill',
     type: 'Dine-In',
     source: 'Manager',
     status: 'Paid',
@@ -322,10 +322,10 @@ export const INITIAL_BILLS = [
 ];
 
 export const INITIAL_LOGS = [
-  { id: 'l1', time: '12:50 PM', user: 'Manager', action: 'Partial Payment ₹100 (Cash) recorded on Table 1 – Priya #10', severity: 'normal' },
-  { id: 'l2', time: '12:44 PM', user: 'Kitchen', action: 'Marked Table 4 – Amit #13 as Ready', severity: 'normal' },
-  { id: 'l3', time: '12:41 PM', user: 'Kitchen', action: 'Started cooking Table 4 – Rahul #12 (Timer: 15m)', severity: 'normal' },
-  { id: 'l4', time: '11:55 AM', user: 'Manager', action: 'Applied ₹20 discount & closed Table 3 – Patil Family #8 (Paid ₹426 UPI)', severity: 'warning' },
+  { id: 'l1', time: '12:50 PM', user: 'Manager', action: 'Partial Payment ₹100 (Cash) recorded on Table 1 – Dine-In #10', severity: 'normal' },
+  { id: 'l2', time: '12:44 PM', user: 'Kitchen', action: 'Marked Table 4 – Seat B #13 as Ready', severity: 'normal' },
+  { id: 'l3', time: '12:41 PM', user: 'Kitchen', action: 'Started cooking Table 4 – Seat A #12 (Timer: 15m)', severity: 'normal' },
+  { id: 'l4', time: '11:55 AM', user: 'Manager', action: 'Applied ₹20 discount & closed Table 3 – Group Bill #8 (Paid ₹426 UPI)', severity: 'warning' },
 ];
 
 export const DEMO_WEEKLY_SALES = [

@@ -145,7 +145,7 @@ export default function App({ trialInfo, onClientLogout }) {
       const newOrder = {
         id: nextId,
         table: 'Table 5',
-        nickname: 'Verma Family',
+        nickname: 'Dine-In',
         type: 'Dine-In',
         source: 'Captain',
         status: 'Placed',
