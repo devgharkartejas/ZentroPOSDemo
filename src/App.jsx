@@ -26,7 +26,15 @@ import AdminAnalyticsView from './components/AdminAnalyticsView';
 import OwnerSetupView from './components/OwnerSetupView';
 import TrialControlView from './components/TrialControlView';
 
-function RoleShell({ title, subtitle, onLogout, rightExtra, children }) {
+function RoleShell({ title, subtitle, activeRoute, onLogout, rightExtra, children }) {
+  const navTabs = [
+    { label: 'Portal', path: '/' },
+    { label: 'Counter', path: '/manager' },
+    { label: 'Captain', path: '/waiter' },
+    { label: 'Kitchen', path: '/kitchen' },
+    { label: 'Admin', path: '/admin' },
+  ];
+
   return (
     <div className="min-h-screen flex flex-col bg-[#f7f8f4]">
       <header className="bg-[#124b39] text-white min-h-[70px] px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
@@ -39,7 +47,7 @@ function RoleShell({ title, subtitle, onLogout, rightExtra, children }) {
             <UtensilsCrossed className="w-5 h-5" />
           </button>
           <div>
-            <div className="text-lg font-bold tracking-tight leading-none">
+            <div className="text-base sm:text-lg font-bold tracking-tight leading-none">
               Dine<span className="text-[#ffc188]">One</span> · {title}
             </div>
             <div className="text-[11px] text-[#dce8dd] mt-1">{subtitle}</div>
@@ -47,19 +55,32 @@ function RoleShell({ title, subtitle, onLogout, rightExtra, children }) {
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
+          <div className="hidden md:flex items-center gap-1 bg-white/10 p-1 rounded-lg">
+            {navTabs.map((t) => (
+              <button
+                key={t.path}
+                onClick={() => navigate(t.path)}
+                className={`px-2.5 py-1 rounded text-xs font-bold cursor-pointer transition ${
+                  activeRoute === t.path ? 'bg-[#ffdfb3] text-[#184f38]' : 'text-[#dce8dd] hover:text-white'
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
           {rightExtra}
           <button
             onClick={() => navigate('/')}
-            className="px-3 py-1.5 rounded-lg bg-[#32634e] text-[#f1f8db] text-xs font-bold inline-flex items-center gap-1.5 hover:brightness-110 cursor-pointer"
+            className="md:hidden px-3 py-1.5 rounded-lg bg-[#32634e] text-[#f1f8db] text-xs font-bold inline-flex items-center gap-1.5 hover:brightness-110 cursor-pointer"
           >
-            <ArrowLeft className="w-3.5 h-3.5" /> Role Portal
+            <ArrowLeft className="w-3.5 h-3.5" /> Portal
           </button>
           {onLogout && (
             <button
               onClick={onLogout}
               className="px-3 py-1.5 rounded-lg bg-white/10 text-white text-xs font-bold inline-flex items-center gap-1 hover:bg-white/20 cursor-pointer"
             >
-              <LogOut className="w-3.5 h-3.5" /> Logout
+              <LogOut className="w-3.5 h-3.5" /> Lock Role
             </button>
           )}
         </div>
@@ -189,6 +210,7 @@ export default function App({ trialInfo, onClientLogout }) {
           <RoleShell
             title="Manager Counter"
             subtitle="Accept Captain orders, manual bills, split/merge, Cash & UPI settlement"
+            activeRoute="/manager"
             onLogout={onLogout}
             rightExtra={
               <button
@@ -409,7 +431,7 @@ export default function App({ trialInfo, onClientLogout }) {
     content = (
       <StaffLoginGate roleName="Kitchen" expectedPin="1111">
         {({ onLogout }) => (
-          <RoleShell title="Kitchen Display (KOT)" subtitle="Live prep queue, batch timers & instant Sold Out toggles" onLogout={onLogout}>
+          <RoleShell title="Kitchen Display (KOT)" subtitle="Live prep queue, batch timers & instant Sold Out toggles" activeRoute="/kitchen" onLogout={onLogout}>
             <KitchenView
               bills={bills}
               menu={menu}
@@ -436,7 +458,7 @@ export default function App({ trialInfo, onClientLogout }) {
     content = (
       <StaffLoginGate roleName="Waiter" expectedPin="2222">
         {({ onLogout }) => (
-          <RoleShell title="Captain / Waiter App" subtitle="Tableside ordering, Ready-to-Serve alerts & service requests" onLogout={onLogout}>
+          <RoleShell title="Captain / Waiter App" subtitle="Tableside ordering, Ready-to-Serve alerts & service requests" activeRoute="/waiter" onLogout={onLogout}>
             <WaiterView
               bills={bills}
               menu={menu}
@@ -462,6 +484,7 @@ export default function App({ trialInfo, onClientLogout }) {
           <RoleShell
             title="Owner Admin Panel"
             subtitle="Analytics, Day Closing, Inventory, Menu & Bill Header Setup"
+            activeRoute="/admin"
             onLogout={onLogout}
             rightExtra={
               <div className="flex items-center gap-1 bg-white/10 p-1 rounded-lg">
