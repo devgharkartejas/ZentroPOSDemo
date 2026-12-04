@@ -69,7 +69,7 @@ export default function PortalView({
       title: '4. Owner Analytics & Setup',
       route: '/admin',
       who: 'Restaurant Owner (PIN: 9999)',
-      badge: '35+ Reports & Menu',
+      badge: 'Reports & Menu',
       desc: 'View live revenue analytics, Day Closing Z-Reports, inventory restock alerts, audit logs, and edit menu or bill headers.',
       icon: ShieldCheck,
       color: 'bg-[#edf4eb] text-[#175540]',
@@ -110,18 +110,12 @@ export default function PortalView({
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
-            {demoControls?.showTrialBanner !== false && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#183e31] border border-[#32634e] text-[#ffc188] text-xs font-bold">
-                <Clock className="w-3.5 h-3.5" />
-                {trialInfo?.isLocalPreview ? 'Local Preview' : `${remainingDays}d Trial Active`}
-              </span>
-            )}
             <button
               onClick={() => navigate('/trial-control')}
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold cursor-pointer transition"
             >
               <Sliders className="w-3.5 h-3.5" />
-              Trial Controls
+              Demo Controls
             </button>
             <button
               onClick={onResetDemo}
