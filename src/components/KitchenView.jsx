@@ -4,6 +4,7 @@ import { formatBillTitle } from '../utils/billUtils';
 
 function KitchenOrderCard({
   bill,
+  menu = [],
   onSetEta,
   onSetNewBatchEta,
   onStartCooking,
@@ -44,19 +45,23 @@ function KitchenOrderCard({
                 </p>
               )}
               <ul className="space-y-1.5">
-                {previousItems.map((item) => (
-                  <li key={item.uid} className="flex items-start gap-2">
-                    <span className="px-2 py-0.5 rounded bg-[#175540] text-white text-xs font-bold">
-                      {item.qty}x
-                    </span>
-                    <div>
-                      <p className="font-bold text-[#183e31]">
-                        {item.name} {item.size === 'Half' ? '(Half)' : ''}
-                      </p>
-                      {item.note && <p className="text-xs text-[#dd651f] font-semibold">Note: {item.note}</p>}
-                    </div>
-                  </li>
-                ))}
+                {previousItems.map((item) => {
+                  const dishImg = menu.find((m) => m.id === item.menuId)?.image || '/assets/thali.jpg';
+                  return (
+                    <li key={item.uid} className="flex items-center gap-2.5">
+                      <img src={dishImg} alt={item.name} className="w-9 h-9 rounded-lg object-cover object-center shrink-0 border border-[#dce2da]" />
+                      <span className="px-2 py-0.5 rounded bg-[#175540] text-white text-xs font-bold shrink-0">
+                        {item.qty}x
+                      </span>
+                      <div>
+                        <p className="font-bold text-[#183e31]">
+                          {item.name} {item.size === 'Half' ? '(Half)' : ''}
+                        </p>
+                        {item.note && <p className="text-xs text-[#dd651f] font-semibold">Note: {item.note}</p>}
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           )}
@@ -70,19 +75,23 @@ function KitchenOrderCard({
                 </span>
               </div>
               <ul className="space-y-1.5">
-                {newItems.map((item) => (
-                  <li key={item.uid} className="flex items-start gap-2">
-                    <span className="px-2 py-0.5 rounded bg-[#dd651f] text-white text-xs font-bold">
-                      {item.qty}x
-                    </span>
-                    <div>
-                      <p className="font-bold text-[#183e31]">
-                        {item.name} {item.size === 'Half' ? '(Half)' : ''}
-                      </p>
-                      {item.note && <p className="text-xs text-[#a44513] font-semibold">Note: {item.note}</p>}
-                    </div>
-                  </li>
-                ))}
+                {newItems.map((item) => {
+                  const dishImg = menu.find((m) => m.id === item.menuId)?.image || '/assets/thali.jpg';
+                  return (
+                    <li key={item.uid} className="flex items-center gap-2.5">
+                      <img src={dishImg} alt={item.name} className="w-9 h-9 rounded-lg object-cover object-center shrink-0 border border-[#eebd96]" />
+                      <span className="px-2 py-0.5 rounded bg-[#dd651f] text-white text-xs font-bold shrink-0">
+                        {item.qty}x
+                      </span>
+                      <div>
+                        <p className="font-bold text-[#183e31]">
+                          {item.name} {item.size === 'Half' ? '(Half)' : ''}
+                        </p>
+                        {item.note && <p className="text-xs text-[#a44513] font-semibold">Note: {item.note}</p>}
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
 
               <div className="flex items-center justify-between text-xs pt-1 border-t border-[#eebd96]">
@@ -226,6 +235,7 @@ export default function KitchenView({
               <KitchenOrderCard
                 key={bill.id}
                 bill={bill}
+                menu={menu}
                 onSetEta={onSetEta}
                 onSetNewBatchEta={onSetNewBatchEta}
                 onStartCooking={onStartCooking}
@@ -259,6 +269,7 @@ export default function KitchenView({
               <KitchenOrderCard
                 key={bill.id}
                 bill={bill}
+                menu={menu}
                 onSetEta={onSetEta}
                 onSetNewBatchEta={onSetNewBatchEta}
                 onStartCooking={onStartCooking}
@@ -282,6 +293,7 @@ export default function KitchenView({
               <KitchenOrderCard
                 key={bill.id}
                 bill={bill}
+                menu={menu}
                 onSetEta={onSetEta}
                 onSetNewBatchEta={onSetNewBatchEta}
                 onStartCooking={onStartCooking}

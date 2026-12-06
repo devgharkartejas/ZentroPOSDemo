@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { X, Printer, CheckCircle2, Split, Merge, AlertCircle } from 'lucide-react';
-import { INITIAL_BILL_CONFIG } from '../data/posData';
+import { INITIAL_BILL_CONFIG, TABLES } from '../data/posData';
 import { calcBillTotals, formatBillTitle } from '../utils/billUtils';
 
 export function ReceiptModal({ bill, billConfig = INITIAL_BILL_CONFIG, onClose }) {
+  const [paperWidth, setPaperWidth] = useState('80mm'); // '58mm' | '80mm'
   if (!bill) return null;
   const { subtotal, gst, discount, total, paid, due } = calcBillTotals(bill);
+  const tableInfo = TABLES.find((t) => t.id === bill.table);
 
   return (
     <div className="fixed inset-0 z-50 bg-[#11281e]/50 backdrop-blur-xs flex items-center justify-center p-4">
@@ -20,27 +22,53 @@ export function ReceiptModal({ bill, billConfig = INITIAL_BILL_CONFIG, onClose }
           </button>
         </div>
 
-        <div className="p-5 font-mono text-xs text-[#202e26] bg-[#f7f8f4] space-y-3 max-h-[70vh] overflow-y-auto">
-          <div className="text-center border-b border-dashed border-[#c9d1c6] pb-3">
-            <p className="font-bold text-sm text-[#183e31]">{billConfig.restaurantName}</p>
-            <p>{billConfig.tagline}</p>
-            <p>{billConfig.address}</p>
-            <p>Ph: {billConfig.phone}</p>
-            {bill.gstEnabled && billConfig.gstin && (
-              <p className="text-[11px] text-[#66726b] mt-0.5">GSTIN: {billConfig.gstin}</p>
-            )}
+        {/* Thermal Paper Width Switcher */}
+        <div className="px-5 py-2.5 bg-[#edf4eb] border-b border-[#dce2da] flex items-center justify-between text-xs">
+          <span className="font-bold text-[#183e31]">Thermal Roll:</span>
+          <div className="inline-flex bg-white p-0.5 rounded-lg border border-[#dce2da]">
+            {['58mm', '80mm'].map((w) => (
+              <button
+                key={w}
+                onClick={() => setPaperWidth(w)}
+                className={`px-2.5 py-1 rounded-md font-bold cursor-pointer transition ${
+                  paperWidth === w ? 'bg-[#175540] text-white' : 'text-[#526057]'
+                }`}
+              >
+                {w}
+              </button>
+            ))}
           </div>
+        </div>
 
-          <div className="flex justify-between text-[11px] border-b border-dashed border-[#c9d1c6] pb-2">
-            <div>
-              <p>Bill: #{bill.id}</p>
-              <p>Table: {bill.table} ({bill.nickname})</p>
+        <div className="p-4 bg-[#f7f8f4] max-h-[65vh] overflow-y-auto flex justify-center">
+          <div
+            className={`font-mono text-xs text-[#202e26] bg-white p-4 rounded-xl border border-dashed border-[#c9d1c6] space-y-3 transition-all ${
+              paperWidth === '58mm' ? 'w-[240px] text-[11px]' : 'w-full'
+            }`}
+          >
+            <div className="text-center border-b border-dashed border-[#c9d1c6] pb-3">
+              <p className="font-bold text-sm text-[#183e31]">{billConfig.restaurantName}</p>
+              <p>{billConfig.tagline}</p>
+              <p>{billConfig.address}</p>
+              <p>Ph: {billConfig.phone}</p>
+              {bill.gstEnabled && billConfig.gstin && (
+                <p className="text-[11px] text-[#66726b] mt-0.5">GSTIN: {billConfig.gstin}</p>
+              )}
             </div>
-            <div className="text-right">
-              <p>{bill.createdAt}</p>
-              <p className="font-bold">Status: {bill.status}</p>
+
+            <div className="flex justify-between text-[11px] border-b border-dashed border-[#c9d1c6] pb-2">
+              <div>
+                <p>Bill: #{bill.id}</p>
+                <p>
+                  Table: {bill.table} ({bill.nickname})
+                </p>
+                {tableInfo && <p className="font-semibold text-[#175540]">Sec: {tableInfo.section}</p>}
+              </div>
+              <div className="text-right">
+                <p>{bill.createdAt}</p>
+                <p className="font-bold">Status: {bill.status}</p>
+              </div>
             </div>
-          </div>
 
           <table className="w-full text-left">
             <thead>
@@ -99,6 +127,7 @@ export function ReceiptModal({ bill, billConfig = INITIAL_BILL_CONFIG, onClose }
           <p className="text-center text-[11px] text-[#66726b] pt-2 border-t border-dashed border-[#c9d1c6]">
             {billConfig.footerNote}
           </p>
+          </div>
         </div>
 
         <div className="p-4 bg-white border-t border-[#dce2da] flex gap-2.5">
@@ -107,7 +136,7 @@ export function ReceiptModal({ bill, billConfig = INITIAL_BILL_CONFIG, onClose }
             className="flex-1 py-2.5 rounded-xl gc-btn-green font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
           >
             <Printer className="w-4 h-4" />
-            Print Bill
+            Print {paperWidth} Thermal
           </button>
           <button
             onClick={onClose}
@@ -374,6 +403,13 @@ export function MergeBillsModal({ currentBill, otherBills, onClose, onMerge }) {
 
 export function ReasonModal({ title, description, confirmLabel, onClose, onConfirm }) {
   const [reason, setReason] = useState('');
+  const quickReasons = [
+    'Wrong Order / Mistake',
+    'Wrong Table Punched',
+    'Fake Outside Order',
+    'Customer Changed Mind',
+    'Item Out of Stock',
+  ];
 
   return (
     <div className="fixed inset-0 z-50 bg-[#11281e]/50 backdrop-blur-xs flex items-center justify-center p-4">
@@ -388,14 +424,30 @@ export function ReasonModal({ title, description, confirmLabel, onClose, onConfi
           </button>
         </div>
 
-        <div className="p-5 space-y-4 text-sm">
-          <p className="text-[#66726b]">{description}</p>
+        <div className="p-5 space-y-3.5 text-sm">
+          <p className="text-xs text-[#66726b]">{description}</p>
+          <div className="flex flex-wrap gap-1.5">
+            {quickReasons.map((r) => (
+              <button
+                key={r}
+                type="button"
+                onClick={() => setReason(r)}
+                className={`px-2.5 py-1 rounded-full text-[11px] font-bold border cursor-pointer transition ${
+                  reason === r
+                    ? 'bg-[#175540] text-white border-transparent'
+                    : 'bg-[#f7f8f4] border-[#dce2da] text-[#526057] hover:border-[#175540]'
+                }`}
+              >
+                {r}
+              </button>
+            ))}
+          </div>
           <input
             type="text"
             value={reason}
             onChange={(e) => setReason(e.target.value)}
-            placeholder="Enter reason (e.g. Marked by mistake / Customer left)..."
-            className="w-full p-2.5 rounded-xl border border-[#dce2da] focus:outline-none focus:ring-2 focus:ring-[#175540]"
+            placeholder="Or type custom reason..."
+            className="w-full p-2.5 rounded-xl border border-[#dce2da] focus:outline-none focus:ring-2 focus:ring-[#175540] text-xs"
           />
           <div className="flex gap-2">
             <button

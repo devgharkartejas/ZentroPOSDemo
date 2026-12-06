@@ -147,11 +147,11 @@ export default function ManagerCounterView({
                     <Check className="w-3.5 h-3.5" /> Accept
                   </button>
                   <button
-                    onClick={() => onRejectOrder(order.id)}
+                    onClick={() => setReasonModal({ type: 'reject', billId: order.id })}
                     className="px-3 py-1.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
-                    title="Reject fake order from outside"
+                    title="Reject wrong or fake order"
                   >
-                    <X className="w-3.5 h-3.5" /> Reject Fake
+                    <X className="w-3.5 h-3.5" /> Wrong / Reject
                   </button>
                 </div>
               </div>
@@ -263,12 +263,12 @@ export default function ManagerCounterView({
                 return (
                   <div
                     key={dish.id}
-                    className={`rounded-xl border border-[#dce2da] overflow-hidden bg-white flex flex-col justify-between gc-card-hover ${
+                    className={`h-full rounded-xl border border-[#dce2da] overflow-hidden bg-white flex flex-col gc-card-hover ${
                       soldOut ? 'opacity-55' : ''
                     }`}
                   >
-                    <div className="relative">
-                      <img src={dish.image} alt={dish.name} className="w-full aspect-[1.85] object-cover bg-[#edebe0]" />
+                    <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#edebe0]">
+                      <img src={dish.image} alt={dish.name} className="w-full h-full object-cover object-center block" />
                       {soldOut ? (
                         <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-600 text-white">
                           Out of Stock (0)
@@ -280,39 +280,41 @@ export default function ManagerCounterView({
                       ) : null}
                     </div>
 
-                    <div className="p-3 space-y-2">
-                      <div className="flex items-center gap-1.5 text-[11px] text-[#677365]">
-                        <span
-                          className={`w-3 h-3 border rounded-xs inline-grid place-items-center ${
-                            dish.isVeg ? 'border-[#47914d]' : 'border-red-600'
-                          }`}
-                        >
+                    <div className="p-3 flex-1 flex flex-col justify-between gap-2">
+                      <div className="space-y-1.5">
+                        <div className="flex items-center gap-1.5 text-[11px] text-[#677365]">
                           <span
-                            className={`w-1.5 h-1.5 rounded-full ${dish.isVeg ? 'bg-[#478d4c]' : 'bg-red-600'}`}
-                          />
-                        </span>
-                        <span className="truncate">{dish.category}</span>
-                      </div>
-
-                      <h3 className="font-bold text-sm sm:text-[15px] text-[#183e31] leading-snug">{dish.name}</h3>
-
-                      {dish.priceHalf && (
-                        <div className="flex gap-1">
-                          {['Full', 'Half'].map((sz) => (
-                            <button
-                              key={sz}
-                              onClick={() => setSizeChoice((prev) => ({ ...prev, [dish.id]: sz }))}
-                              className={`px-2 py-0.5 rounded text-[11px] font-bold border cursor-pointer ${
-                                chosenSize === sz
-                                  ? 'gc-btn-green border-transparent'
-                                  : 'bg-[#f7f8f4] border-[#dce2da] text-[#66726b]'
-                              }`}
-                            >
-                              {sz}
-                            </button>
-                          ))}
+                            className={`w-3 h-3 border rounded-xs inline-grid place-items-center ${
+                              dish.isVeg ? 'border-[#47914d]' : 'border-red-600'
+                            }`}
+                          >
+                            <span
+                              className={`w-1.5 h-1.5 rounded-full ${dish.isVeg ? 'bg-[#478d4c]' : 'bg-red-600'}`}
+                            />
+                          </span>
+                          <span className="truncate">{dish.category}</span>
                         </div>
-                      )}
+
+                        <h3 className="font-bold text-sm sm:text-[15px] text-[#183e31] leading-snug">{dish.name}</h3>
+
+                        {dish.priceHalf && (
+                          <div className="flex gap-1">
+                            {['Full', 'Half'].map((sz) => (
+                              <button
+                                key={sz}
+                                onClick={() => setSizeChoice((prev) => ({ ...prev, [dish.id]: sz }))}
+                                className={`px-2 py-0.5 rounded text-[11px] font-bold border cursor-pointer ${
+                                  chosenSize === sz
+                                    ? 'gc-btn-green border-transparent'
+                                    : 'bg-[#f7f8f4] border-[#dce2da] text-[#66726b]'
+                                }`}
+                              >
+                                {sz}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
 
                       <div className="flex items-center justify-between pt-1">
                         <span className="text-base sm:text-[17px] font-bold text-[#183e31]">₹{price}</span>
@@ -620,6 +622,16 @@ export default function ManagerCounterView({
           otherBills={otherBills}
           onClose={() => setShowMerge(false)}
           onMerge={onMergeBills}
+        />
+      )}
+
+      {reasonModal?.type === 'reject' && (
+        <ReasonModal
+          title="Reject / Wrong Order"
+          description="Select or enter why this incoming order is being rejected (logged for owner)."
+          confirmLabel="Reject Order"
+          onClose={() => setReasonModal(null)}
+          onConfirm={(reason) => onRejectOrder(reasonModal.billId, reason)}
         />
       )}
 

@@ -15,8 +15,10 @@ import {
   UserCheck,
   Monitor,
   Tablet,
+  QrCode,
 } from 'lucide-react';
 import { navigate } from '../utils/router';
+import DemoFooter from './DemoFooter';
 
 export default function PortalView({
   bills,
@@ -38,9 +40,9 @@ export default function PortalView({
       id: 'manager',
       title: '1. Manager Counter POS',
       route: '/manager',
-      who: 'Cashier / Manager (PIN: 1234)',
+      who: 'Login: manager / pass123',
       badge: placedCount > 0 ? `${placedCount} Pending Order` : 'Counter Ready',
-      desc: 'Accept captain orders, punch quick takeaway bills, split/merge tables, settle Cash & UPI, and print GST receipts.',
+      desc: 'Accept QR & captain orders, punch takeaway bills, split/merge tables, settle Cash & UPI, and print 58/80mm thermal receipts.',
       icon: Store,
       color: 'bg-[#fff6ec] text-[#a44513]',
     },
@@ -48,9 +50,9 @@ export default function PortalView({
       id: 'waiter',
       title: '2. Captain / Waiter App',
       route: '/waiter',
-      who: 'Captain / Floor Staff (PIN: 2222)',
+      who: 'Login: captain / serve123',
       badge: readyCount > 0 ? `${readyCount} Ready to Serve` : 'Floor View',
-      desc: 'Take table-wise orders on mobile/tablet, send KOTs directly to kitchen, serve ready dishes, and auto-deduct stock.',
+      desc: 'Take table orders across AC, Non-AC & Family sections, send KOTs to kitchen, serve ready dishes, and auto-deduct stock.',
       icon: Utensils,
       color: 'bg-[#edf4eb] text-[#175540]',
     },
@@ -58,7 +60,7 @@ export default function PortalView({
       id: 'kitchen',
       title: '3. Kitchen Display (KDS / KOT)',
       route: '/kitchen',
-      who: 'Chef / Kitchen Staff (PIN: 1111)',
+      who: 'Login: kitchen / chef123',
       badge: kitchenCount > 0 ? `${kitchenCount} Cooking` : 'KOT Screen',
       desc: 'Receives live audio alerts, separates new add-on items, sets prep timers (10m/15m/25m), and toggles Sold Out dishes.',
       icon: ChefHat,
@@ -68,18 +70,28 @@ export default function PortalView({
       id: 'admin',
       title: '4. Owner Analytics & Setup',
       route: '/admin',
-      who: 'Restaurant Owner (PIN: 9999)',
+      who: 'Login: owner / admin123',
       badge: 'Reports & Menu',
       desc: 'View live revenue analytics, Day Closing Z-Reports, inventory restock alerts, audit logs, and edit menu or bill headers.',
       icon: ShieldCheck,
       color: 'bg-[#edf4eb] text-[#175540]',
     },
+    {
+      id: 'customer',
+      title: '5. Customer QR Menu',
+      route: '/customer',
+      who: 'No Login Needed (Nickname)',
+      badge: 'Food Photos & QR',
+      desc: 'Browse dishes with food photos, order by table & nickname, call waiter, or cancel a wrong order before cooking starts.',
+      icon: QrCode,
+      color: 'bg-[#fff6ec] text-[#a44513]',
+    },
   ];
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f7f8f4]">
-      {/* Responsive Header */}
-      <header className="bg-[#124b39] text-white px-4 sm:px-6 lg:px-8 py-3.5 shadow-sm">
+      {/* Responsive Slightly-Transparent Sticky Header */}
+      <header className="sticky top-0 z-40 bg-[#124b39]/80 backdrop-blur-md text-white px-4 sm:px-6 lg:px-8 py-3.5 border-b border-white/15 shadow-sm">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
@@ -110,13 +122,6 @@ export default function PortalView({
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
-            <button
-              onClick={() => navigate('/trial-control')}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold cursor-pointer transition"
-            >
-              <Sliders className="w-3.5 h-3.5" />
-              Demo Controls
-            </button>
             <button
               onClick={onResetDemo}
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#32634e] text-[#f1f8db] text-xs font-bold hover:brightness-110 cursor-pointer"
@@ -181,10 +186,10 @@ export default function PortalView({
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
             {[
-              { step: '1. Captain (PIN: 2222)', text: 'Punch a table order from floor', route: '/waiter' },
-              { step: '2. Counter (PIN: 1234)', text: 'Accept order, split/merge & pay', route: '/manager' },
-              { step: '3. Kitchen (PIN: 1111)', text: 'Set prep timer & mark Ready', route: '/kitchen' },
-              { step: '4. Admin (PIN: 9999)', text: 'Check reports, logs & bill setup', route: '/admin' },
+              { step: '1. Captain (captain / serve123)', text: 'Pick AC/Family table & punch order', route: '/waiter' },
+              { step: '2. Counter (manager / pass123)', text: 'Accept order, split/merge & thermal print', route: '/manager' },
+              { step: '3. Kitchen (kitchen / chef123)', text: 'Set prep timer & mark Ready', route: '/kitchen' },
+              { step: '4. Admin (owner / admin123)', text: 'Check reports, logs & bill setup', route: '/admin' },
             ].map((item) => (
               <button
                 key={item.step}
@@ -255,6 +260,7 @@ export default function PortalView({
           </div>
           <div className="flex flex-col sm:flex-row flex-wrap gap-2.5">
             {[
+              { id: 'qr', label: '📱 Simulate Table QR Order (Premium) → Open Manager' },
               { id: 'captain', label: '🍽️ Simulate Captain Table Order → Open Manager' },
               { id: 'takeaway', label: '🛍️ Simulate Walk-In Takeaway Order → Open Kitchen' },
             ].map((s) => (
@@ -269,6 +275,7 @@ export default function PortalView({
           </div>
         </div>
       </main>
+      <DemoFooter />
     </div>
   );
 }

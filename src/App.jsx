@@ -25,10 +25,13 @@ import ReportsLogsView from './components/ReportsLogsView';
 import AdminAnalyticsView from './components/AdminAnalyticsView';
 import OwnerSetupView from './components/OwnerSetupView';
 import TrialControlView from './components/TrialControlView';
+import CustomerView from './components/CustomerView';
+import DemoFooter from './components/DemoFooter';
 
 function RoleShell({ title, subtitle, activeRoute, onLogout, rightExtra, children }) {
   const navTabs = [
     { label: 'Portal', path: '/' },
+    { label: 'Customer', path: '/customer' },
     { label: 'Counter', path: '/manager' },
     { label: 'Captain', path: '/waiter' },
     { label: 'Kitchen', path: '/kitchen' },
@@ -37,7 +40,7 @@ function RoleShell({ title, subtitle, activeRoute, onLogout, rightExtra, childre
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f7f8f4]">
-      <header className="bg-[#124b39] text-white min-h-[70px] px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <header className="sticky top-0 z-40 bg-[#124b39]/80 backdrop-blur-md text-white min-h-[70px] px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-white/15 shadow-sm">
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate('/')}
@@ -89,6 +92,7 @@ function RoleShell({ title, subtitle, activeRoute, onLogout, rightExtra, childre
       <main className="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-8 py-5 sm:py-6 gc-animate-in">
         {children}
       </main>
+      <DemoFooter />
     </div>
   );
 }
@@ -140,7 +144,37 @@ export default function App({ trialInfo, onClientLogout }) {
       showToast('Read-only demo mode is enabled in Trial Controls.');
       return;
     }
-    if (type === 'captain') {
+    if (type === 'qr') {
+      const nextId = Math.max(0, ...bills.map((b) => b.id)) + 1;
+      const qrOrder = {
+        id: nextId,
+        table: 'Table 4',
+        nickname: 'Rahul',
+        type: 'Dine-In',
+        source: 'QR Menu',
+        status: 'Placed',
+        etaMinutes: 15,
+        createdAt: nowTime(),
+        gstEnabled: true,
+        discount: 0,
+        payments: [],
+        items: [
+          { uid: `qr-${Date.now()}-1`, menuId: 'm3', name: 'Special Village Thali', size: 'Full', price: 190, qty: 1, note: 'Extra butter' },
+          { uid: `qr-${Date.now()}-2`, menuId: 'm10', name: 'Kulhad Masala Chai', size: 'Full', price: 20, qty: 2, note: '' },
+        ],
+      };
+      commit((prev) => ({
+        ...prev,
+        bills: [qrOrder, ...prev.bills],
+        logs: [
+          { id: `l-${Date.now()}`, time: nowTime(), user: 'QR Menu', severity: 'normal', action: `Guest "Rahul" scanned Table 4 QR & placed Order #${nextId}` },
+          ...prev.logs,
+        ],
+      }));
+      setSelectedManagerBillId(nextId);
+      navigate('/manager');
+      showToast(`Table 4 QR Order (Rahul #${nextId}) waiting for Manager acceptance!`);
+    } else if (type === 'captain') {
       const nextId = Math.max(0, ...bills.map((b) => b.id)) + 1;
       const newOrder = {
         id: nextId,
@@ -185,7 +219,7 @@ export default function App({ trialInfo, onClientLogout }) {
         discount: 0,
         payments: [],
         items: [
-          { uid: `sim-${Date.now()}-3`, menuId: 'm14', name: 'Chicken Dum Biryani', size: 'Full', price: 220, qty: 1, note: 'Pack extra raita' },
+          { uid: `sim-${Date.now()}-3`, menuId: 'm4', name: 'Veg Dum Biryani', size: 'Full', price: 150, qty: 1, note: 'Pack extra raita' },
         ],
       };
       commit((prev) => ({
@@ -205,7 +239,7 @@ export default function App({ trialInfo, onClientLogout }) {
 
   if (path === '/manager') {
     content = (
-      <StaffLoginGate roleName="Manager" expectedPin="1234">
+      <StaffLoginGate roleName="Manager" expectedUsername="manager" expectedPassword="pass123">
         {({ onLogout }) => (
           <RoleShell
             title="Manager Counter"
@@ -233,16 +267,16 @@ export default function App({ trialInfo, onClientLogout }) {
                 setSelectedManagerBillId(id);
                 showToast(`Accepted #${id} — sent to Kitchen!`);
               }}
-              onRejectOrder={(id) => {
+              onRejectOrder={(id, reason = 'Cancelled at Counter') => {
                 updateBillStatus(
                   id,
                   'Rejected',
                   'Manager',
-                  `Cancelled Bill #${id} at Counter`,
-                  { closeReason: 'Cancelled at Counter' },
+                  `Rejected Bill #${id} (${reason})`,
+                  { closeReason: reason },
                   'warning'
                 );
-                showToast(`Cancelled order #${id}.`);
+                showToast(`Rejected order #${id} (${reason}).`);
               }}
               onAddManualItem={(billId, dish, size, price) => {
                 commit((prev) => ({
@@ -429,7 +463,7 @@ export default function App({ trialInfo, onClientLogout }) {
     );
   } else if (path === '/kitchen') {
     content = (
-      <StaffLoginGate roleName="Kitchen" expectedPin="1111">
+      <StaffLoginGate roleName="Kitchen" expectedUsername="kitchen" expectedPassword="chef123">
         {({ onLogout }) => (
           <RoleShell title="Kitchen Display (KOT)" subtitle="Live prep queue, batch timers & instant Sold Out toggles" activeRoute="/kitchen" onLogout={onLogout}>
             <KitchenView
@@ -456,7 +490,7 @@ export default function App({ trialInfo, onClientLogout }) {
     );
   } else if (path === '/waiter') {
     content = (
-      <StaffLoginGate roleName="Waiter" expectedPin="2222">
+      <StaffLoginGate roleName="Waiter" expectedUsername="captain" expectedPassword="serve123">
         {({ onLogout }) => (
           <RoleShell title="Captain / Waiter App" subtitle="Tableside ordering, Ready-to-Serve alerts & service requests" activeRoute="/waiter" onLogout={onLogout}>
             <WaiterView
@@ -472,14 +506,40 @@ export default function App({ trialInfo, onClientLogout }) {
                 const id = placeTableOrder({ table, nickname, items, source: 'Captain' });
                 showToast(`Order #${id} sent to Counter & Kitchen!`);
               }}
+              onCancelBeforeCooking={(id) => {
+                updateBillStatus(id, 'Cancelled', 'Captain', `Cancelled wrong order #${id} before cooking`, { closeReason: 'Wrong order (before cooking)' }, 'warning');
+                showToast(`Cancelled wrong order #${id} before cooking.`);
+              }}
             />
           </RoleShell>
         )}
       </StaffLoginGate>
     );
+  } else if (path === '/customer') {
+    content = (
+      <RoleShell title="Customer QR Menu" subtitle="Scan table QR, view food photos, order by nickname & track live status" activeRoute="/customer">
+        <CustomerView
+          menu={menu}
+          bills={bills}
+          onPlaceOrder={({ existingBillId, table, nickname, items, source }) => {
+            const id = placeTableOrder({ existingBillId, table, nickname, items, source });
+            showToast(`Order #${id} sent! Manager will accept shortly.`);
+            return id;
+          }}
+          onCancelBeforeCooking={(id) => {
+            updateBillStatus(id, 'Cancelled', 'Customer', `Customer cancelled wrong order #${id} before cooking`, { closeReason: 'Wrong order by customer (before cooking)' }, 'warning');
+            showToast(`Order #${id} cancelled before cooking.`);
+          }}
+          onCallWaiter={(table) => {
+            callWaiter(table);
+            showToast(`Waiter notified for ${table}!`);
+          }}
+        />
+      </RoleShell>
+    );
   } else if (path === '/admin') {
     content = (
-      <StaffLoginGate roleName="Admin" expectedPin="9999">
+      <StaffLoginGate roleName="Admin" expectedUsername="owner" expectedPassword="admin123">
         {({ onLogout }) => (
           <RoleShell
             title="Owner Admin Panel"
@@ -511,12 +571,6 @@ export default function App({ trialInfo, onClientLogout }) {
                   }`}
                 >
                   <Settings className="w-3.5 h-3.5" /> Menu &amp; Bill
-                </button>
-                <button
-                  onClick={() => navigate('/trial-control')}
-                  className="px-2.5 py-1 rounded text-xs font-bold inline-flex items-center gap-1 cursor-pointer text-[#ffc188] hover:bg-white/10"
-                >
-                  <Sliders className="w-3.5 h-3.5" /> Trial
                 </button>
               </div>
             }
@@ -579,34 +633,6 @@ export default function App({ trialInfo, onClientLogout }) {
                 }}
               />
             )}
-          </RoleShell>
-        )}
-      </StaffLoginGate>
-    );
-  } else if (path === '/trial-control') {
-    content = (
-      <StaffLoginGate roleName="Trial Owner" expectedPin="9999">
-        {({ onLogout }) => (
-          <RoleShell title="Trial Control Center" subtitle="Provision client trials, expiry timers & demo restrictions" onLogout={onLogout}>
-            <TrialControlView
-              trialInfo={trialInfo}
-              demoControls={demoControls}
-              onUpdateControls={(patch) => {
-                updateDemoControls(patch);
-                showToast('Trial controls updated!');
-              }}
-              onResetDemo={() => {
-                resetDemoData();
-                showToast('Demo data reset to fresh state!');
-              }}
-              billConfig={billConfig}
-              onUpdateBillConfig={(patch) => {
-                commit((prev) => ({
-                  ...prev,
-                  billConfig: { ...(prev.billConfig || INITIAL_BILL_CONFIG), ...patch },
-                }));
-              }}
-            />
           </RoleShell>
         )}
       </StaffLoginGate>

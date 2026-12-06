@@ -18,7 +18,6 @@ export const INITIAL_BILL_CONFIG = {
 export const CATEGORIES = [
   'All',
   'Main Course',
-  'Non-Veg Specials',
   'Thali & Rice',
   'Roti & Bread',
   'Starters & Snacks',
@@ -48,39 +47,6 @@ export const INITIAL_MENU = [
     priceHalf: 80,
     stock: 18,
     minStock: 5,
-  },
-  {
-    id: 'm13',
-    name: 'Butter Chicken Masala',
-    category: 'Non-Veg Specials',
-    image: '/assets/paneer.jpg',
-    isVeg: false,
-    priceFull: 260,
-    priceHalf: 155,
-    stock: 12,
-    minStock: 4,
-  },
-  {
-    id: 'm14',
-    name: 'Chicken Dum Biryani',
-    category: 'Non-Veg Specials',
-    image: '/assets/biryani.jpg',
-    isVeg: false,
-    priceFull: 220,
-    priceHalf: 130,
-    stock: 15,
-    minStock: 4,
-  },
-  {
-    id: 'm15',
-    name: 'Mutton Handi Curry',
-    category: 'Non-Veg Specials',
-    image: '/assets/dal.jpg',
-    isVeg: false,
-    priceFull: 320,
-    priceHalf: 180,
-    stock: 8,
-    minStock: 3,
   },
   {
     id: 'm3',
@@ -182,17 +148,6 @@ export const INITIAL_MENU = [
     minStock: 4,
   },
   {
-    id: 'm16',
-    name: 'Fresh Lime Soda',
-    category: 'Beverages',
-    image: '/assets/lassi.jpg',
-    isVeg: true,
-    priceFull: 45,
-    priceHalf: null,
-    stock: 25,
-    minStock: 5,
-  },
-  {
     id: 'm12',
     name: 'Hot Gulab Jamun (2 pcs)',
     category: 'Desserts',
@@ -205,13 +160,17 @@ export const INITIAL_MENU = [
   },
 ];
 
+export const TABLE_SECTIONS = ['All', 'AC', 'Non-AC', 'Family', 'Non-Family'];
+
 export const TABLES = [
-  { id: 'Table 1', seats: 4 },
-  { id: 'Table 2', seats: 4 },
-  { id: 'Table 3', seats: 6 },
-  { id: 'Table 4', seats: 4 },
-  { id: 'Table 5', seats: 4 },
-  { id: 'Table 6', seats: 8 },
+  { id: 'Table 1', seats: 4, ac: 'Non-AC', family: 'Family', section: 'Non-AC · Family' },
+  { id: 'Table 2', seats: 4, ac: 'Non-AC', family: 'Non-Family', section: 'Non-AC · Regular' },
+  { id: 'Table 3', seats: 6, ac: 'AC', family: 'Family', section: 'AC · Family' },
+  { id: 'Table 4', seats: 4, ac: 'AC', family: 'Family', section: 'AC · Family' },
+  { id: 'Table 5', seats: 4, ac: 'AC', family: 'Non-Family', section: 'AC · Regular' },
+  { id: 'Table 6', seats: 8, ac: 'AC', family: 'Family', section: 'AC · Family' },
+  { id: 'Table 7', seats: 4, ac: 'Non-AC', family: 'Non-Family', section: 'Non-AC · Regular' },
+  { id: 'Table 8', seats: 6, ac: 'Non-AC', family: 'Family', section: 'Non-AC · Family' },
 ];
 
 export const INITIAL_BILLS = [
@@ -245,7 +204,7 @@ export const INITIAL_BILLS = [
     discount: 0,
     payments: [],
     items: [
-      { uid: 'i3', menuId: 'm14', name: 'Chicken Dum Biryani', size: 'Full', price: 220, qty: 1, note: 'Extra raita' },
+      { uid: 'i3', menuId: 'm4', name: 'Veg Dum Biryani', size: 'Full', price: 150, qty: 1, note: 'Extra raita' },
       { uid: 'i4', menuId: 'm11', name: 'Sweet Malai Lassi', size: 'Full', price: 55, qty: 1, note: '' },
     ],
   },
@@ -279,7 +238,7 @@ export const INITIAL_BILLS = [
     discount: 0,
     payments: [],
     items: [
-      { uid: 'i7', menuId: 'm13', name: 'Butter Chicken Masala', size: 'Half', price: 155, qty: 1, note: 'Medium spicy' },
+      { uid: 'i7', menuId: 'm1', name: 'Paneer Butter Masala', size: 'Half', price: 115, qty: 1, note: 'Medium spicy' },
       { uid: 'i8', menuId: 'm5', name: 'Tandoori Butter Roti', size: 'Full', price: 25, qty: 3, note: '' },
     ],
   },
