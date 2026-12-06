@@ -12,11 +12,11 @@ import {
   Sparkles,
 } from 'lucide-react';
 
-const SESSION_KEY = 'dineone_demo_session_v2';
+const SESSION_KEY = 'zentro_pos_demo_v2';
 
 const DEMO_ACCOUNTS = [
-  { username: 'demo', password: 'dineone123', clientName: 'DineOne Demo Restaurant', plan: 'Full POS Demo', isAdmin: false },
-  { username: 'dineone', password: 'DineOne@9999', clientName: 'DineOne Owner', plan: 'Owner Access', isAdmin: true },
+  { username: 'demo', password: 'zentro123', clientName: 'Zentro Demo Restaurant', plan: 'Full POS Demo', isAdmin: false },
+  { username: 'zentro', password: 'Zentro@9999', clientName: 'Zentro Owner', plan: 'Owner Access', isAdmin: true },
 ];
 
 export function ClientLoginGate({ children }) {
@@ -30,7 +30,7 @@ export function ClientLoginGate({ children }) {
   });
 
   const [username, setUsername] = useState('demo');
-  const [password, setPassword] = useState('dineone123');
+  const [password, setPassword] = useState('zentro123');
   const [restaurantLabel, setRestaurantLabel] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState('');
@@ -92,9 +92,9 @@ export function ClientLoginGate({ children }) {
           </div>
           <div>
             <h1 className="text-2xl font-extrabold text-[#183e31] tracking-tight leading-none">
-              Dine<span className="text-[#dd651f]">One</span> POS
+              Zentro<span className="text-[#dd651f]">POS</span>
             </h1>
-            <p className="text-xs text-[#66726b] mt-1 font-medium">Interactive Restaurant POS Demo</p>
+            <p className="text-xs text-[#66726b] mt-1 font-medium">by Zentro · Live POS Terminal Sandbox</p>
           </div>
         </div>
 
@@ -108,7 +108,7 @@ export function ClientLoginGate({ children }) {
               type="button"
               onClick={() => {
                 setUsername('demo');
-                setPassword('dineone123');
+                setPassword('zentro123');
                 setError('');
               }}
               className="px-2.5 py-1 rounded-lg bg-[#175540] text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
@@ -117,7 +117,7 @@ export function ClientLoginGate({ children }) {
             </button>
           </div>
           <p className="font-mono text-[11px] text-[#183e31]">
-            Username: <strong>demo</strong> &nbsp;|&nbsp; Password: <strong>dineone123</strong>
+            Username: <strong>demo</strong> &nbsp;|&nbsp; Password: <strong>zentro123</strong>
           </p>
         </div>
 
@@ -190,7 +190,7 @@ export function ClientLoginGate({ children }) {
       </div>
 
       <p className="text-center text-[11px] text-[#66726b] mt-6">
-        © {new Date().getFullYear()} DineOne POS · Cloud Restaurant Management
+        © {new Date().getFullYear()} Zentro POS · A Zentro Product
       </p>
     </div>
   );

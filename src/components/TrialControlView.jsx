@@ -14,7 +14,7 @@ import {
   Send,
 } from 'lucide-react';
 
-function generatePassword(prefix = 'dineone') {
+function generatePassword(prefix = 'zentro') {
   const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
   let rand = '';
   for (let i = 0; i < 6; i += 1) {
@@ -33,7 +33,7 @@ export default function TrialControlView({
 }) {
   const [clientName, setClientName] = useState(trialInfo?.clientName || billConfig?.restaurantName || 'Spice Garden');
   const [trialDays, setTrialDays] = useState(7);
-  const [clientKey, setClientKey] = useState(() => generatePassword('dineone'));
+  const [clientKey, setClientKey] = useState(() => generatePassword('zentro'));
   const [paused, setPaused] = useState(false);
   const [copiedKey, setCopiedKey] = useState('');
 
@@ -48,7 +48,7 @@ export default function TrialControlView({
     setTimeout(() => setCopiedKey(''), 1800);
   };
 
-  const whatsappInvite = `Hello ${clientName} Team,\n\nYour private DineOne POS ${trialDays}-Day Trial is now active!\n\nDemo URL: ${window.location.origin}\nUsername: client\nPassword: ${clientKey}\nValid Until: ${new Date(trialEndIso).toLocaleString('en-IN')}\n\nStaff Role PINs inside demo:\n• Manager Counter: 1234\n• Kitchen KDS: 1111\n• Captain / Waiter: 2222\n• Owner Admin: 9999\n\nReply here if you need any help!`;
+  const whatsappInvite = `Hello ${clientName} Team,\n\nYour private Zentro POS ${trialDays}-Day Trial is now active!\n\nDemo URL: ${window.location.origin}\nUsername: demo\nPassword: zentro123\nValid Until: ${new Date(trialEndIso).toLocaleString('en-IN')}\n\nStaff Logins inside demo:\n• Manager Counter: manager / pass123\n• Kitchen KDS: kitchen / chef123\n• Captain / Waiter: captain / serve123\n• Owner Admin: owner / admin123\n\nReply here if you need any help!`;
 
   const remainingMs = trialInfo?.expires ? trialInfo.expires - Date.now() : null;
   const remainingText =

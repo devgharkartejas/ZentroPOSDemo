@@ -51,7 +51,7 @@ function RoleShell({ title, subtitle, activeRoute, onLogout, rightExtra, childre
           </button>
           <div>
             <div className="text-base sm:text-lg font-bold tracking-tight leading-none">
-              Dine<span className="text-[#ffc188]">One</span> · {title}
+              Zentro<span className="text-[#ffc188]">POS</span> · {title}
             </div>
             <div className="text-[11px] text-[#dce8dd] mt-1">{subtitle}</div>
           </div>

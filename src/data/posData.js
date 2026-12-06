@@ -5,14 +5,14 @@ export const CONTACT_INFO = {
 };
 
 export const INITIAL_BILL_CONFIG = {
-  brandName: 'DineOne',
-  restaurantName: 'DineOne Grand Kitchen',
+  brandName: 'Zentro POS',
+  restaurantName: 'Zentro Grand Kitchen',
   tagline: 'Multi-Cuisine Restaurant & Cafe',
   address: 'MG Road, Commercial Plaza, Shop 12',
   phone: '8010174426 / 8767304332',
   gstin: '27AABCG1429B1Z5',
-  upiId: 'DineOne@upi',
-  footerNote: 'Thank you for dining with us! Visit again.',
+  upiId: 'zentropos@upi',
+  footerNote: 'Thank you for dining with us! Powered by Zentro POS.',
   };
 
 export const CATEGORIES = [

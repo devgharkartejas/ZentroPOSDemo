@@ -7,7 +7,7 @@ import {
 } from '../data/posData';
 import { formatBillTitle, nowTime } from '../utils/billUtils';
 
-const STORAGE_KEY = 'dineone_pos_demo_v2';
+const STORAGE_KEY = 'zentro_pos_demo_v2';
 
 export const DEFAULT_DEMO_CONTROLS = {
   allowPrint: true,

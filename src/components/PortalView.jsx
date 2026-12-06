@@ -100,7 +100,7 @@ export default function PortalView({
               </div>
               <div>
                 <div className="text-xl sm:text-2xl font-bold tracking-tight leading-none">
-                  Dine<span className="text-[#ffc188]">One</span>
+                  Zentro<span className="text-[#ffc188]">POS</span>
                 </div>
                 <div className="text-[11px] sm:text-xs text-[#dce8dd] mt-1 flex items-center gap-1.5 flex-wrap">
                   <UserCheck className="w-3.5 h-3.5 text-[#bdde7f]" />
@@ -182,7 +182,7 @@ export default function PortalView({
         {/* Quick 60-Second Guided Walkthrough */}
         <div className="gc-card p-4 sm:p-5 bg-white border border-[#dce2da] space-y-3">
           <p className="text-xs font-extrabold uppercase tracking-wider text-[#175540]">
-            How to Test DineOne in 60 Seconds (Follow Step 1 → 4)
+            How to Test Zentro POS in 60 Seconds (Follow Step 1 → 4)
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
             {[

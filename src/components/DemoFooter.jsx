@@ -13,7 +13,7 @@ export default function DemoFooter() {
           </span>
           <div>
             <p className="font-bold text-white text-sm leading-none">
-              Dine<span className="text-[#ffc188]">One</span> POS · Live Interactive Demo
+              Zentro<span className="text-[#ffc188]">POS</span> Terminal · A Zentro Product
             </p>
             <p className="text-[11px] text-[#dce8dd]/80 mt-1 flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-[#bdde7f]" />
