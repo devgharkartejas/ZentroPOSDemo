@@ -20,20 +20,16 @@ import PortalView from './components/PortalView';
 import StaffLoginGate from './components/StaffLoginGate';
 import ManagerCounterView from './components/ManagerCounterView';
 import KitchenView from './components/KitchenView';
-import WaiterView from './components/WaiterView';
 import ReportsLogsView from './components/ReportsLogsView';
 import AdminAnalyticsView from './components/AdminAnalyticsView';
 import OwnerSetupView from './components/OwnerSetupView';
 import TrialControlView from './components/TrialControlView';
-import CustomerView from './components/CustomerView';
 import DemoFooter from './components/DemoFooter';
 
 function RoleShell({ title, subtitle, activeRoute, onLogout, rightExtra, children }) {
   const navTabs = [
     { label: 'Portal', path: '/' },
-    { label: 'Customer', path: '/customer' },
     { label: 'Counter', path: '/manager' },
-    { label: 'Captain', path: '/waiter' },
     { label: 'Kitchen', path: '/kitchen' },
     { label: 'Admin', path: '/admin' },
   ];
@@ -144,37 +140,7 @@ export default function App({ trialInfo, onClientLogout }) {
       showToast('Read-only demo mode is enabled in Trial Controls.');
       return;
     }
-    if (type === 'qr') {
-      const nextId = Math.max(0, ...bills.map((b) => b.id)) + 1;
-      const qrOrder = {
-        id: nextId,
-        table: 'Table 4',
-        nickname: 'Rahul',
-        type: 'Dine-In',
-        source: 'QR Menu',
-        status: 'Placed',
-        etaMinutes: 15,
-        createdAt: nowTime(),
-        gstEnabled: true,
-        discount: 0,
-        payments: [],
-        items: [
-          { uid: `qr-${Date.now()}-1`, menuId: 'm3', name: 'Special Village Thali', size: 'Full', price: 190, qty: 1, note: 'Extra butter' },
-          { uid: `qr-${Date.now()}-2`, menuId: 'm10', name: 'Kulhad Masala Chai', size: 'Full', price: 20, qty: 2, note: '' },
-        ],
-      };
-      commit((prev) => ({
-        ...prev,
-        bills: [qrOrder, ...prev.bills],
-        logs: [
-          { id: `l-${Date.now()}`, time: nowTime(), user: 'QR Menu', severity: 'normal', action: `Guest "Rahul" scanned Table 4 QR & placed Order #${nextId}` },
-          ...prev.logs,
-        ],
-      }));
-      setSelectedManagerBillId(nextId);
-      navigate('/manager');
-      showToast(`Table 4 QR Order (Rahul #${nextId}) waiting for Manager acceptance!`);
-    } else if (type === 'captain') {
+    if (type === 'captain') {
       const nextId = Math.max(0, ...bills.map((b) => b.id)) + 1;
       const newOrder = {
         id: nextId,
@@ -487,55 +453,6 @@ export default function App({ trialInfo, onClientLogout }) {
           </RoleShell>
         )}
       </StaffLoginGate>
-    );
-  } else if (path === '/waiter') {
-    content = (
-      <StaffLoginGate roleName="Waiter" expectedUsername="captain" expectedPassword="serve123">
-        {({ onLogout }) => (
-          <RoleShell title="Captain / Waiter App" subtitle="Tableside ordering, Ready-to-Serve alerts & service requests" activeRoute="/waiter" onLogout={onLogout}>
-            <WaiterView
-              bills={bills}
-              menu={menu}
-              waiterCalls={waiterCalls}
-              onMarkServed={(id) => {
-                updateBillStatus(id, 'Served', 'Waiter', `Served Bill #${id} to table`);
-                showToast(`Served #${id}!`);
-              }}
-              onResolveCall={resolveWaiterCall}
-              onPlaceManualOrder={({ table, nickname, items }) => {
-                const id = placeTableOrder({ table, nickname, items, source: 'Captain' });
-                showToast(`Order #${id} sent to Counter & Kitchen!`);
-              }}
-              onCancelBeforeCooking={(id) => {
-                updateBillStatus(id, 'Cancelled', 'Captain', `Cancelled wrong order #${id} before cooking`, { closeReason: 'Wrong order (before cooking)' }, 'warning');
-                showToast(`Cancelled wrong order #${id} before cooking.`);
-              }}
-            />
-          </RoleShell>
-        )}
-      </StaffLoginGate>
-    );
-  } else if (path === '/customer') {
-    content = (
-      <RoleShell title="Customer QR Menu" subtitle="Scan table QR, view food photos, order by nickname & track live status" activeRoute="/customer">
-        <CustomerView
-          menu={menu}
-          bills={bills}
-          onPlaceOrder={({ existingBillId, table, nickname, items, source }) => {
-            const id = placeTableOrder({ existingBillId, table, nickname, items, source });
-            showToast(`Order #${id} sent! Manager will accept shortly.`);
-            return id;
-          }}
-          onCancelBeforeCooking={(id) => {
-            updateBillStatus(id, 'Cancelled', 'Customer', `Customer cancelled wrong order #${id} before cooking`, { closeReason: 'Wrong order by customer (before cooking)' }, 'warning');
-            showToast(`Order #${id} cancelled before cooking.`);
-          }}
-          onCallWaiter={(table) => {
-            callWaiter(table);
-            showToast(`Waiter notified for ${table}!`);
-          }}
-        />
-      </RoleShell>
     );
   } else if (path === '/admin') {
     content = (

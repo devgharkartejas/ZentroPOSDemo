@@ -42,48 +42,28 @@ export default function PortalView({
       route: '/manager',
       who: 'Login: manager / pass123',
       badge: placedCount > 0 ? `${placedCount} Pending Order` : 'Counter Ready',
-      desc: 'Accept QR & captain orders, punch takeaway bills, split/merge tables, settle Cash & UPI, and print 58/80mm thermal receipts.',
+      desc: 'Create dine-in & takeaway bills, split/merge bills, separate bills by nickname, settle Cash & UPI, and print GST bills.',
       icon: Store,
       color: 'bg-[#fff6ec] text-[#a44513]',
     },
     {
-      id: 'waiter',
-      title: '2. Captain / Waiter App',
-      route: '/waiter',
-      who: 'Login: captain / serve123',
-      badge: readyCount > 0 ? `${readyCount} Ready to Serve` : 'Floor View',
-      desc: 'Take table orders across AC, Non-AC & Family sections, send KOTs to kitchen, serve ready dishes, and auto-deduct stock.',
-      icon: Utensils,
-      color: 'bg-[#edf4eb] text-[#175540]',
-    },
-    {
       id: 'kitchen',
-      title: '3. Kitchen Display (KDS / KOT)',
+      title: '2. Kitchen Display (KDS / KOT)',
       route: '/kitchen',
       who: 'Login: kitchen / chef123',
       badge: kitchenCount > 0 ? `${kitchenCount} Cooking` : 'KOT Screen',
       desc: 'Receives live audio alerts, separates new add-on items, sets prep timers (10m/15m/25m), and toggles Sold Out dishes.',
       icon: ChefHat,
-      color: 'bg-[#fff6ec] text-[#a44513]',
-    },
-    {
-      id: 'admin',
-      title: '4. Owner Analytics & Setup',
-      route: '/admin',
-      who: 'Login: owner / admin123',
-      badge: 'Reports & Menu',
-      desc: 'View live revenue analytics, Day Closing Z-Reports, inventory restock alerts, audit logs, and edit menu or bill headers.',
-      icon: ShieldCheck,
       color: 'bg-[#edf4eb] text-[#175540]',
     },
     {
-      id: 'customer',
-      title: '5. Customer QR Menu',
-      route: '/customer',
-      who: 'No Login Needed (Nickname)',
-      badge: 'Food Photos & QR',
-      desc: 'Browse dishes with food photos, order by table & nickname, call waiter, or cancel a wrong order before cooking starts.',
-      icon: QrCode,
+      id: 'admin',
+      title: '3. Owner Analytics & Setup',
+      route: '/admin',
+      who: 'Login: owner / admin123',
+      badge: 'Reports & Menu',
+      desc: 'View live revenue analytics, Day Closing summary, sales reports, and edit menu items or bill headers.',
+      icon: ShieldCheck,
       color: 'bg-[#fff6ec] text-[#a44513]',
     },
   ];
@@ -147,14 +127,13 @@ export default function PortalView({
           <div className="lg:col-span-7 space-y-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#edf4eb] text-[#175540] text-xs font-bold">
               <Sparkles className="w-3.5 h-3.5 text-[#dd651f]" />
-              {demoControls?.outletPreset || 'Fine Dining'} Mode · Live Multi-Device Sync
+              Base Plan Demo (₹699/mo) · 3 Role Terminals
             </span>
             <h1 className="text-2xl sm:text-3xl font-bold text-[#183e31]">
-              Launch Any POS Terminal Screen
+              Launch Any Base Plan Terminal
             </h1>
             <p className="text-xs sm:text-sm text-[#526057] leading-relaxed">
-              Open Captain, Manager Counter, Kitchen KDS, and Owner Admin in separate browser tabs or devices to test
-              real-time restaurant order flow.
+              Open Manager Counter, Kitchen KDS, and Owner Admin in separate browser tabs or devices to test the Base Plan (Small Restaurant) workflow.
             </p>
           </div>
 
@@ -182,14 +161,13 @@ export default function PortalView({
         {/* Quick 60-Second Guided Walkthrough */}
         <div className="gc-card p-4 sm:p-5 bg-white border border-[#dce2da] space-y-3">
           <p className="text-xs font-extrabold uppercase tracking-wider text-[#175540]">
-            How to Test Zentro POS in 60 Seconds (Follow Step 1 → 4)
+            How to Test Zentro POS Base Plan in 60 Seconds (Step 1 → 3)
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
             {[
-              { step: '1. Captain (captain / serve123)', text: 'Pick AC/Family table & punch order', route: '/waiter' },
-              { step: '2. Counter (manager / pass123)', text: 'Accept order, split/merge & thermal print', route: '/manager' },
-              { step: '3. Kitchen (kitchen / chef123)', text: 'Set prep timer & mark Ready', route: '/kitchen' },
-              { step: '4. Admin (owner / admin123)', text: 'Check reports, logs & bill setup', route: '/admin' },
+              { step: '1. Counter (manager / pass123)', text: 'Create bill, split/merge & settle Cash/UPI', route: '/manager' },
+              { step: '2. Kitchen (kitchen / chef123)', text: 'Set prep timer & mark dishes Ready', route: '/kitchen' },
+              { step: '3. Admin (owner / admin123)', text: 'Check Day Closing, reports & menu setup', route: '/admin' },
             ].map((item) => (
               <button
                 key={item.step}
@@ -203,8 +181,8 @@ export default function PortalView({
           </div>
         </div>
 
-        {/* Responsive 4 Role Cards (1 col mobile, 2 col tablet/laptop, 4 col xl) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+        {/* Responsive 3 Role Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
           {roles.map((r, idx) => {
             const Icon = r.icon;
             return (
@@ -260,8 +238,7 @@ export default function PortalView({
           </div>
           <div className="flex flex-col sm:flex-row flex-wrap gap-2.5">
             {[
-              { id: 'qr', label: '📱 Simulate Table QR Order (Premium) → Open Manager' },
-              { id: 'captain', label: '🍽️ Simulate Captain Table Order → Open Manager' },
+              { id: 'captain', label: '🍽️ Simulate Dine-In Table Order → Open Counter' },
               { id: 'takeaway', label: '🛍️ Simulate Walk-In Takeaway Order → Open Kitchen' },
             ].map((s) => (
               <button

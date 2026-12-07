@@ -160,17 +160,13 @@ export const INITIAL_MENU = [
   },
 ];
 
-export const TABLE_SECTIONS = ['All', 'AC', 'Non-AC', 'Family', 'Non-Family'];
-
 export const TABLES = [
-  { id: 'Table 1', seats: 4, ac: 'Non-AC', family: 'Family', section: 'Non-AC · Family' },
-  { id: 'Table 2', seats: 4, ac: 'Non-AC', family: 'Non-Family', section: 'Non-AC · Regular' },
-  { id: 'Table 3', seats: 6, ac: 'AC', family: 'Family', section: 'AC · Family' },
-  { id: 'Table 4', seats: 4, ac: 'AC', family: 'Family', section: 'AC · Family' },
-  { id: 'Table 5', seats: 4, ac: 'AC', family: 'Non-Family', section: 'AC · Regular' },
-  { id: 'Table 6', seats: 8, ac: 'AC', family: 'Family', section: 'AC · Family' },
-  { id: 'Table 7', seats: 4, ac: 'Non-AC', family: 'Non-Family', section: 'Non-AC · Regular' },
-  { id: 'Table 8', seats: 6, ac: 'Non-AC', family: 'Family', section: 'Non-AC · Family' },
+  { id: 'Table 1', seats: 4 },
+  { id: 'Table 2', seats: 4 },
+  { id: 'Table 3', seats: 6 },
+  { id: 'Table 4', seats: 4 },
+  { id: 'Table 5', seats: 4 },
+  { id: 'Table 6', seats: 8 },
 ];
 
 export const INITIAL_BILLS = [

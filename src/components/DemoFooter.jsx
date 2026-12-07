@@ -25,9 +25,7 @@ export default function DemoFooter() {
         <div className="flex flex-wrap items-center gap-3 text-[11px]">
           {[
             { label: 'Portal', path: '/' },
-            { label: 'Customer QR', path: '/customer' },
             { label: 'Counter', path: '/manager' },
-            { label: 'Captain', path: '/waiter' },
             { label: 'Kitchen', path: '/kitchen' },
             { label: 'Admin', path: '/admin' },
           ].map((item) => (

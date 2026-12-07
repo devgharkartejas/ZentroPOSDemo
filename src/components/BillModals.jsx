@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
 import { X, Printer, CheckCircle2, Split, Merge, AlertCircle } from 'lucide-react';
-import { INITIAL_BILL_CONFIG, TABLES } from '../data/posData';
+import { INITIAL_BILL_CONFIG } from '../data/posData';
 import { calcBillTotals, formatBillTitle } from '../utils/billUtils';
 
 export function ReceiptModal({ bill, billConfig = INITIAL_BILL_CONFIG, onClose }) {
-  const [paperWidth, setPaperWidth] = useState('80mm'); // '58mm' | '80mm'
   if (!bill) return null;
   const { subtotal, gst, discount, total, paid, due } = calcBillTotals(bill);
-  const tableInfo = TABLES.find((t) => t.id === bill.table);
 
   return (
     <div className="fixed inset-0 z-50 bg-[#11281e]/50 backdrop-blur-xs flex items-center justify-center p-4">
@@ -22,30 +20,8 @@ export function ReceiptModal({ bill, billConfig = INITIAL_BILL_CONFIG, onClose }
           </button>
         </div>
 
-        {/* Thermal Paper Width Switcher */}
-        <div className="px-5 py-2.5 bg-[#edf4eb] border-b border-[#dce2da] flex items-center justify-between text-xs">
-          <span className="font-bold text-[#183e31]">Thermal Roll:</span>
-          <div className="inline-flex bg-white p-0.5 rounded-lg border border-[#dce2da]">
-            {['58mm', '80mm'].map((w) => (
-              <button
-                key={w}
-                onClick={() => setPaperWidth(w)}
-                className={`px-2.5 py-1 rounded-md font-bold cursor-pointer transition ${
-                  paperWidth === w ? 'bg-[#175540] text-white' : 'text-[#526057]'
-                }`}
-              >
-                {w}
-              </button>
-            ))}
-          </div>
-        </div>
-
         <div className="p-4 bg-[#f7f8f4] max-h-[65vh] overflow-y-auto flex justify-center">
-          <div
-            className={`font-mono text-xs text-[#202e26] bg-white p-4 rounded-xl border border-dashed border-[#c9d1c6] space-y-3 transition-all ${
-              paperWidth === '58mm' ? 'w-[240px] text-[11px]' : 'w-full'
-            }`}
-          >
+          <div className="font-mono text-xs text-[#202e26] bg-white p-4 rounded-xl border border-dashed border-[#c9d1c6] space-y-3 w-full">
             <div className="text-center border-b border-dashed border-[#c9d1c6] pb-3">
               <p className="font-bold text-sm text-[#183e31]">{billConfig.restaurantName}</p>
               <p>{billConfig.tagline}</p>
@@ -62,7 +38,6 @@ export function ReceiptModal({ bill, billConfig = INITIAL_BILL_CONFIG, onClose }
                 <p>
                   Table: {bill.table} ({bill.nickname})
                 </p>
-                {tableInfo && <p className="font-semibold text-[#175540]">Sec: {tableInfo.section}</p>}
               </div>
               <div className="text-right">
                 <p>{bill.createdAt}</p>
@@ -136,7 +111,7 @@ export function ReceiptModal({ bill, billConfig = INITIAL_BILL_CONFIG, onClose }
             className="flex-1 py-2.5 rounded-xl gc-btn-green font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
           >
             <Printer className="w-4 h-4" />
-            Print {paperWidth} Thermal
+            Print / Save Bill
           </button>
           <button
             onClick={onClose}
